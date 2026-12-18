@@ -15,3 +15,7 @@ The response identifies applicable tenures, customer categories, source document
 **Business value:** Support product positioning, competitive analysis and informed customer conversations.
 
 All rates shown are illustrative point-in-time demonstration results and must be independently verified before being quoted to customers.
+
+
+<img width="585" height="399" alt="image" src="https://github.com/user-attachments/assets/d821f07b-cd53-4368-b091-5705b798f0b3" />
+
