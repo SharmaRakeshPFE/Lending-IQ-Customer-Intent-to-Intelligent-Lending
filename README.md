@@ -20,4 +20,8 @@ All rates shown are illustrative point-in-time demonstration results and must be
 
 
 
+Disclaimer: Although I work at Microsoft, Lending IQ is an independently developed reference implementation shared for educational, experimentation and architectural exploration purposes. It is not an officially developed, validated, certified or supported Microsoft solution. The implementation may evolve over time. Organizations should independently evaluate security, compliance, performance, feature availability and production suitability before adopting any part of the solution.
+
+
+
 
