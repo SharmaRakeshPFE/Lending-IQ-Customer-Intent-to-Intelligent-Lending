@@ -1,0 +1,23 @@
+@page
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    Layout = null;
+    var token = Antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+    var username = User.FindFirst("preferred_username")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.Upn)?.Value ?? User.Identity?.Name ?? "Signed-in user";
+}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="@token"><title>Lending IQ</title>
+<link rel="stylesheet" href="/css/site.css?v=li3">
+<style>svg{width:24px;height:24px;flex-shrink:0}[hidden]{display:none!important}</style>
+<script src="/js/chat.js?v=li3" defer></script>
+</head><body>
+<aside class="sidebar"><div class="brand"><span class="logo">LQ</span><div><strong>Lending IQ</strong><small>Intelligent Lead-to-Lending Platform</small></div></div>
+<button id="new" class="primary" type="button">+ New conversation</button>
+<h2 class="eyebrow">LENDING JOURNEY</h2><nav id="journeyNav" aria-label="Lending stages"></nav>
+<h2 class="eyebrow">INTELLIGENCE SOURCES</h2><ul class="sources"><li>Fabric IQ · Customer 360</li><li>Fabric IQ · Lead Intelligence</li><li>Foundry · Document Search</li><li>Web IQ</li><li>Work IQ</li></ul><small>Configured sources. Actual tool activity is shown when returned by Foundry.</small>
+<div class="account"><small>Signed in as</small><div>@username</div><form method="post" action="/signout"><input type="hidden" name="__RequestVerificationToken" value="@token"><button type="submit">Sign out</button></form></div></aside>
+<main><header><strong>Lending Intelligence Assistant</strong><span class="pill">Microsoft Foundry · AI Workspace</span></header>
+<section id="timeline" aria-live="polite"><div id="welcome"><div class="hero"><div class="hero-logo"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3 21 9 M4 10H20 M6 10V19 M10 10V19 M14 10V19 M18 10V19 M3 21H21"/></svg></div><div class="eyebrow">CONNECTED LENDING INTELLIGENCE</div><h1>From customer intent to <span>intelligent lending.</span></h1><p>Convert smarter. Lend responsibly. Grow confidently.</p></div>
+<div class="section-heading">THE INTELLIGENT LENDING JOURNEY</div><div id="cards" class="cards"></div><noscript>Enable JavaScript to use the lending assistant.</noscript>
+<div class="ecosystem"><div class="eyebrow">POWERED BY MICROSOFT INTELLIGENCE</div><div class="iq-grid"><div><span class="iq-icon mint">◇</span><b>Fabric IQ</b><small>Data intelligence</small></div><div><span class="iq-icon violet">✧</span><b>Foundry IQ</b><small>Enterprise knowledge</small></div><div><span class="iq-icon blue">◎</span><b>Web IQ</b><small>External context</small></div><div><span class="iq-icon pink">▣</span><b>Work IQ</b><small>Workplace intelligence</small></div></div></div></div></section>
+<footer><form id="chat"><label class="sr-only" for="prompt">Ask Lending IQ</label><textarea id="prompt" rows="2" maxlength="12000" placeholder="Discover, analyze and explore lending opportunities..."></textarea><div class="actions"><span id="status" role="status">Ready to assist</span><button id="send" class="primary" type="submit">Ask Lending IQ →</button></div></form><small class="disclaimer">Demonstration environment · Synthetic data · Final lending decisions require authorized human review</small></footer></main></body></html>
