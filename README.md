@@ -1,6 +1,8 @@
 
 # Beyond Lending: Competitive Product Intelligence
 
+<img width="585" height="399" alt="image" src="https://github.com/user-attachments/assets/d821f07b-cd53-4368-b091-5705b798f0b3" />
+
 ## Lending IQ is an AI-powered lead-to-lending reference solution integrating Microsoft Fabric IQ, Foundry IQ, Web IQ and Work IQ to support customer intelligence, lending due diligence, risk-aware business growth and human-led credit decisions.
 
 
@@ -17,5 +19,5 @@ The response identifies applicable tenures, customer categories, source document
 All rates shown are illustrative point-in-time demonstration results and must be independently verified before being quoted to customers.
 
 
-<img width="585" height="399" alt="image" src="https://github.com/user-attachments/assets/d821f07b-cd53-4368-b091-5705b798f0b3" />
+
 
